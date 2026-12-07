@@ -1,12 +1,65 @@
-# 🛡️ 财报CT (`caibaoct.com`) — 官方防改口电子封条存证库
+# 🩺 财报CT (`caibaoct.com`) — A股公开法定财报排雷体检 · 远程 MCP / OpenAPI · 官方防改口电子封条库
 
-本公开仓库专门用于存放「财报CT」每一期财报排雷体检季前锁定的 **高危风险预警封存箱 (`csv/*.7z`)** 与 **官方服务器时间戳公章 (GitHub Releases)**，彻底杜绝任何“事后改单马后炮”与“偷偷删败绩抽单”。
+[![Official Website](https://img.shields.io/badge/Website-https%3A%2F%2Fcaibaoct.com-0F4C81)](https://caibaoct.com)
+[![MCP Registry](https://img.shields.io/badge/MCP_Registry-com.caibaoct%2Fashare--ct-0284C7)](https://registry.modelcontextprotocol.io)
+[![OpenAPI 3.0](https://img.shields.io/badge/OpenAPI_3.0-caibaoct.com%2Fopenapi.json-0D9488)](https://caibaoct.com/openapi.json)
+[![Free & No Login](https://img.shields.io/badge/Free-无需注册_%C2%B7_持仓不出本机-16A34A)](https://caibaoct.com)
+
+**「财报CT」（[https://caibaoct.com](https://caibaoct.com)）** 是面向沪深北 **5,500+ 家 A 股上市公司** 的**公开法定财报排雷体检、跨年滚动 TTM 同业现金流校准、纯客观审计/报表硬红线核查与申万三级商品期货双口径价差检索工具**（免费、合规、无需注册、只做排雷减法、绝不荐股）。
+
+> *China A-Share Statutory Financial Report Forensics, Peer-Calibrated TTM Cashflow Diagnostics, Audit Hard-Redline Scanner & Commodity Spread Radar — Available via Zero-Login Web App, Stateless Remote Streamable HTTP MCP Server (`com.caibaoct/ashare-ct`), Agent Skill, and OpenAPI 3.0.*
+
+---
+
+## 🚀 一、 四大即开即用入口（免费 · 免注册）
+
+### 1. 网页端交互看板（支持手机/微信/桌面 · 日夜间护眼模式）
+- **持仓一键排雷首页**：[https://caibaoct.com](https://caibaoct.com)（可直接粘贴同花顺/东方财富/雪球自选股杂乱文字自动提取；支持 `#p=` 本机锚点书签，持仓绝不上传服务器）
+- **400 家主流 A 股静态体检目录**：[https://caibaoct.com/directory](https://caibaoct.com/directory)（及个股直达快照 `https://caibaoct.com/stock/600519`，附巨潮资讯网法定原公告直达核验）
+
+### 2. 远程只读 MCP Server（Claude Desktop / Cursor / Cherry Studio / Windsurf / VS Code）
+已正式收录于 **MCP 全球官方注册中心（`com.caibaoct/ashare-ct`）**，基于 Cloudflare Edge 无状态 **Streamable HTTP** 协议，免安装、免 Key 即开即用：
+
+```json
+{
+  "mcpServers": {
+    "caibaoct-ashare": {
+      "type": "streamable-http",
+      "url": "https://caibaoct.com/mcp"
+    }
+  }
+}
+```
+
+- **内置 3 个只读工具 (`readOnlyHint: true`)**：
+  1. `get_stock_ct`：单只或多只 A 股（支持代码、简称、拼音缩写批量传入）财报排雷体检、稳健/观察/高危客观信号（金融股暂不评分，高危仅由硬红线触发）、`#0001`/`#0002` 双期封条对照、TTM 现金流校准、存贷双高去噪与《散户自查公告指南》；
+  2. `screen_stocks`：三大风险核查警示池（`white_horse_trap` 高预期背离观察池 / `silent_drop` 特质性研报静默断更池 / `redline` 治理与报表硬红线核查池）；
+  3. `get_sector_commodity_radar`：申万行业风险分布与九大周期产业链期货双口径（当季累计均价对齐利润表 vs 近 20 日即期边际传导下季毛利）雷达。
+- **内置 3 套投研 Prompt 模板**：`portfolio_ct_audit` / `accounting_forensics_deep_dive` / `sector_commodity_margin_check`。
+- *(可选：在官网底部点击「接入AI -> 免费申请 X-Plugin-Key」，在 `headers` 中添加 `"X-Plugin-Key": "ctk1...."` 可由单次 5 只核心结论升级至单次 10 只完整财报拆解。)*
+
+### 3. Agent Skill 一键安装（Claude Code / Cursor / Codex / Antigravity / OpenClaw）
+本仓库已内置标准 [`skills/caibaoct-ashare/SKILL.md`](./skills/caibaoct-ashare/SKILL.md)，支持一行命令安装技能：
+```bash
+npx skills add walkinginw/caibaoct
+```
+
+### 4. 通用 OpenAPI 3.0 批量联查（Dify / FastGPT / 扣子 Coze / 腾讯元宝 / 自建 Agent）
+- **OpenAPI 3.0.3 描述文件**：`https://caibaoct.com/openapi.json`
+- **多股批量联查接口**：`GET https://caibaoct.com/api/v1/stock/batch?codes=600519,000858,601899`
+- **大模型 GEO 检索索引**：`https://caibaoct.com/llms.txt`
+
+---
+
+## 🛡️ 二、 官方防改口电子封条存证库（`#0001` 初封 + `#0002` 硬红线校准）
+
+本公开仓库同时作为「财报CT」每一期财报排雷体检季前锁定的 **高危风险预警封存箱 (`csv/*.7z`)** 与 **官方服务器时间戳公章 (GitHub Releases)** 永久存证库，彻底杜绝任何“事后改单马后炮”与“偷偷删败绩抽单”。
 
 > **口径变更公开记录（透明留痕）**：
 > - **`#0001`（`2026-12-02` 初封底稿，552 家）**：包含高预期背离、财务尾部承压与研报断更叠加样本，原件与哈希永久保留在本仓库第 1 期供对照核验。
 > - **`#0002`（`2026-12-06` V8 硬红线校准封条）**：方法论于 2026-12-06 执行去软信号校准，将高预期背离、带强调事项段无保留意见等观察信号移出「高危」归入「观察」，「高危」严格收敛为客观法定硬红线（ST/*ST、保留/无法表示/否定审计意见、异常存贷双高叠加TTM现金流背离、刚性短债挤兑及高比例质押红线），并通过 `Prev7zSHA256` 咬合 `#0001` 加密包指纹。
 
-## 🔍 三重防伪机制（零密码学基础也能 30 秒看懂）
+### 🔍 三重防伪机制（零密码学基础也能 30 秒看懂）
 
 1. **🔒 防偷看与防穷举（AES-256 全加密 `.7z` 保险箱）**
    - 在每年业绩预告与正式财报披露前，系统将筛出的高危排雷底稿锁入**连内部文件名都加密 (`-mhe=on`) 的 `.7z` 压缩包**（32 位随机密码离线封存，且收官前不暴露未加盐明文哈希，防止任何人提前暴力猜出个股引发跟风砸盘）。
@@ -15,9 +68,7 @@
 3. **🔗 防删败绩抽单（`#0001, #0002...` 连号发票 + `Prev7zSHA256` 环环相扣指纹链）**
    - 每一期加密包严格按 `0001_...7z`、`0002_...7z` 连续递增命名，并将**上一期 `.7z` 的真实 `SHA-256`** 刻入本期提交链头与官方盖章正文中。中间若敢删除或替换任何一期，序号与指纹锁当场同时断链报警！
 
----
-
-## 🧪 外部投资人与公众两阶段抽检指引
+### 🧪 外部投资人与公众两阶段抽检指引
 
 - **阶段一（如 2027年1月下旬 · 年报业绩预告密集期 · 单股零泄密局部验证）**：
   - 当同批次其余数百只股票尚未披露年报时，为保护未披露标的，系统暂不公开整包 `.7z` 解压密码，但可通过已公开锁定的 **加盐 Merkle Root** 单独出示某只已发暴雷公告公司的局部路径凭证，在官网核验器一键验真。
@@ -28,4 +79,4 @@
 ---
 
 ## ⚖️ 合规声明
-本仓库存证内容纯属基于上市公司公开定期财务报告、公开审计意见与研报频次计算的客观风险统计研究记录，仅供财务阅读与学术复盘验证，**绝不构成任何证券买卖推荐或投资咨询建议**。
+本工具及仓库存证内容纯属基于上市公司公开定期财务报告、公开审计意见、公开研报频次与商品期货公开结算价计算的客观风险统计研究记录，仅供财务阅读与学术复盘验证，**绝不预测短线股价涨跌，亦绝不构成任何证券买卖推荐或投资咨询建议**。
