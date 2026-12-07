@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.caibaoct/ashare-ct",
+  "title": "财报CT (caibaoct.com) — China A-Share Financial Forensics & Risk Radar",
+  "description": "A股财报排雷与期货雷达 (Free China A-share financial forensics & risk radar)",
+  "version": "9.0.0",
+  "websiteUrl": "https://caibaoct.com",
+  "repository": {
+    "url": "https://github.com/walkinginw/caibaoct",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://caibaoct.com/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://caibaoct.com/mcp"
+    }
+  ]
+}
