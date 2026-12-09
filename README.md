@@ -1,23 +1,33 @@
 # 🩺 财报CT (`caibaoct.com`) — A股公开法定财报排雷体检 · 远程 MCP / OpenAPI · 官方防改口电子封条库
 
 [![Official Website](https://img.shields.io/badge/Website-https%3A%2F%2Fcaibaoct.com-0F4C81)](https://caibaoct.com)
+[![Feishu Bitable Template](https://img.shields.io/badge/飞书多维表格-一键复制排雷母版-3370FF)](https://my.feishu.cn/base/RXtzb7IXcaFlRUsd0vqcsif967e)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-com.caibaoct%2Fashare--ct-0284C7)](https://registry.modelcontextprotocol.io)
 [![OpenAPI 3.0](https://img.shields.io/badge/OpenAPI_3.0-caibaoct.com%2Fopenapi.json-0D9488)](https://caibaoct.com/openapi.json)
 [![Free & No Login](https://img.shields.io/badge/Free-无需注册_%C2%B7_持仓不出本机-16A34A)](https://caibaoct.com)
 
+> **🔥 不写代码的普通投资者？直接一键复制《A股持仓股批量排雷 · 飞书多维表格母版》（免费 · 零隐私上传 · 内置 DeepSeek R1 附注追问 + 免费排雷 API）**
+> 👉 **直达母版链接**：[https://my.feishu.cn/base/RXtzb7IXcaFlRUsd0vqcsif967e](https://my.feishu.cn/base/RXtzb7IXcaFlRUsd0vqcsif967e)
+> *(包含置顶「持仓排雷驾驶舱」仪表盘、红黄绿灯看板、九大周期期货双口径价差表与 13 只跨准则代表 A 股示例；点右上角「创建副本」克隆到个人飞书空间即可永久私密自用，开启左下角【自动化】开关后填入任意 A 股代码自动回写最新排雷信号！)*
+
 **「财报CT」（[https://caibaoct.com](https://caibaoct.com)）** 是面向沪深北 **5,500+ 家 A 股上市公司** 的**公开法定财报排雷体检、跨年滚动 TTM 同业现金流校准、纯客观审计/报表硬红线核查与申万三级商品期货双口径价差检索工具**（免费、合规、无需注册、只做排雷减法、绝不荐股）。
 
-> *China A-Share Statutory Financial Report Forensics, Peer-Calibrated TTM Cashflow Diagnostics, Audit Hard-Redline Scanner & Commodity Spread Radar — Available via Zero-Login Web App, Stateless Remote Streamable HTTP MCP Server (`com.caibaoct/ashare-ct`), Agent Skill, and OpenAPI 3.0.*
+> *China A-Share Statutory Financial Report Forensics, Peer-Calibrated TTM Cashflow Diagnostics, Audit Hard-Redline Scanner & Commodity Spread Radar — Available via Zero-Login Web App, One-Click Feishu Bitable Template, Stateless Remote Streamable HTTP MCP Server (`com.caibaoct/ashare-ct`), Agent Skill, and OpenAPI 3.0.*
 
 ---
 
-## 🚀 一、 四大即开即用入口（免费 · 免注册）
+## 🚀 一、 五大即开即用入口（免费 · 免注册）
 
 ### 1. 网页端交互看板（支持手机/微信/桌面 · 日夜间护眼模式）
 - **持仓一键排雷首页**：[https://caibaoct.com](https://caibaoct.com)（可直接粘贴同花顺/东方财富/雪球自选股杂乱文字自动提取；支持 `#p=` 本机锚点书签，持仓绝不上传服务器）
-- **400 家主流 A 股静态体检目录**：[https://caibaoct.com/directory](https://caibaoct.com/directory)（及个股直达快照 `https://caibaoct.com/stock/600519`，附巨潮资讯网法定原公告直达核验）
+- **主流 A 股静态体检目录**：[https://caibaoct.com/directory](https://caibaoct.com/directory)（及个股直达快照 `https://caibaoct.com/stock/600519`，附巨潮资讯网法定原公告直达核验）
 
-### 2. 远程只读 MCP Server（Claude Desktop / Cursor / Cherry Studio / Windsurf / VS Code）
+### 2. 飞书多维表格现成排雷母版（内置免费 API + DeepSeek R1 字段捷径 · 一键复制）
+- **一键复制母版**：[https://my.feishu.cn/base/RXtzb7IXcaFlRUsd0vqcsif967e](https://my.feishu.cn/base/RXtzb7IXcaFlRUsd0vqcsif967e)
+- **核心亮点**：预置置顶驾驶舱仪表盘（高危/观察/稳健指标卡 + 持仓占比饼图）、红黄绿灯排雷看板视图、本地仓位涉险动态预警公式，以及 `DeepSeek R1` 法定财报附注 3 问捷径；
+- **专用免 Key 扁平接口**：`GET/POST https://caibaoct.com/api/v1/feishu/stock?code=600519`（零 404 软容错）与批量卡片接口 `POST https://caibaoct.com/api/v1/feishu/batch`。
+
+### 3. 远程只读 MCP Server（Claude Desktop / Cursor / Cherry Studio / Windsurf / VS Code）
 已正式收录于 **MCP 全球官方注册中心（`com.caibaoct/ashare-ct`）**，基于 Cloudflare Edge 无状态 **Streamable HTTP** 协议，免安装、免 Key 即开即用：
 
 ```json
@@ -38,13 +48,13 @@
 - **内置 3 套投研 Prompt 模板**：`portfolio_ct_audit` / `accounting_forensics_deep_dive` / `sector_commodity_margin_check`。
 - *(可选：在官网底部点击「接入AI -> 免费申请 X-Plugin-Key」，在 `headers` 中添加 `"X-Plugin-Key": "ctk1...."` 可由单次 5 只核心结论升级至单次 10 只完整财报拆解。)*
 
-### 3. Agent Skill 一键安装（Claude Code / Cursor / Codex / Antigravity / OpenClaw）
+### 4. Agent Skill 一键安装（Claude Code / Cursor / Codex / Antigravity / OpenClaw）
 本仓库已内置标准 [`skills/caibaoct-ashare/SKILL.md`](./skills/caibaoct-ashare/SKILL.md)，支持一行命令安装技能：
 ```bash
 npx skills add walkinginw/caibaoct
 ```
 
-### 4. 通用 OpenAPI 3.0 批量联查（Dify / FastGPT / 扣子 Coze / 腾讯元宝 / 自建 Agent）
+### 5. 通用 OpenAPI 3.0 批量联查（Dify / FastGPT / 扣子 Coze / 腾讯元宝 / 自建 Agent）
 - **OpenAPI 3.0.3 描述文件**：`https://caibaoct.com/openapi.json`
 - **多股批量联查接口**：`GET https://caibaoct.com/api/v1/stock/batch?codes=600519,000858,601899`
 - **大模型 GEO 检索索引**：`https://caibaoct.com/llms.txt`
