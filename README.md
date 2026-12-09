@@ -6,7 +6,7 @@
 [![OpenAPI 3.0](https://img.shields.io/badge/OpenAPI_3.0-caibaoct.com%2Fopenapi.json-0D9488)](https://caibaoct.com/openapi.json)
 [![Free & No Login](https://img.shields.io/badge/Free-无需注册_%C2%B7_持仓不出本机-16A34A)](https://caibaoct.com)
 
-> **🔥 不写代码的普通投资者？直接一键复制《A股持仓股批量排雷 · 飞书多维表格母版》（免费 · 零隐私上传 · 内置 DeepSeek R1 附注追问 + 免费排雷 API）**
+> **🔥 不写代码的普通投资者？直接一键复制《A股持仓股批量排雷 · 飞书多维表格母版》（免费 · 零隐私上传 · 内置 DeepSeek 附注追问 + 免费排雷 API）**
 > 👉 **直达母版链接**：[https://my.feishu.cn/base/RXtzb7IXcaFlRUsd0vqcsif967e](https://my.feishu.cn/base/RXtzb7IXcaFlRUsd0vqcsif967e)
 > *(包含置顶「持仓排雷驾驶舱」仪表盘、红黄绿灯看板、九大周期期货双口径价差表与 13 只跨准则代表 A 股示例；点右上角「创建副本」克隆到个人飞书空间即可永久私密自用，开启左下角【自动化】开关后填入任意 A 股代码自动回写最新排雷信号！)*
 
@@ -22,9 +22,9 @@
 - **持仓一键排雷首页**：[https://caibaoct.com](https://caibaoct.com)（可直接粘贴同花顺/东方财富/雪球自选股杂乱文字自动提取；支持 `#p=` 本机锚点书签，持仓绝不上传服务器）
 - **主流 A 股静态体检目录**：[https://caibaoct.com/directory](https://caibaoct.com/directory)（及个股直达快照 `https://caibaoct.com/stock/600519`，附巨潮资讯网法定原公告直达核验）
 
-### 2. 飞书多维表格现成排雷母版（内置免费 API + DeepSeek R1 字段捷径 · 一键复制）
+### 2. 飞书多维表格现成排雷母版（内置免费 API + DeepSeek 字段捷径 · 一键复制）
 - **一键复制母版**：[https://my.feishu.cn/base/RXtzb7IXcaFlRUsd0vqcsif967e](https://my.feishu.cn/base/RXtzb7IXcaFlRUsd0vqcsif967e)
-- **核心亮点**：预置置顶驾驶舱仪表盘（高危/观察/稳健指标卡 + 持仓占比饼图）、红黄绿灯排雷看板视图、本地仓位涉险动态预警公式，以及 `DeepSeek R1` 法定财报附注 3 问捷径；
+- **核心亮点**：预置置顶驾驶舱仪表盘（高危/观察/稳健指标卡 + 持仓占比饼图）、红黄绿灯排雷看板视图、本地仓位涉险动态预警公式，以及 `DeepSeek` 法定财报附注 3 问捷径；
 - **专用免 Key 扁平接口**：`GET/POST https://caibaoct.com/api/v1/feishu/stock?code=600519`（零 404 软容错）与批量卡片接口 `POST https://caibaoct.com/api/v1/feishu/batch`。
 
 ### 3. 远程只读 MCP Server（Claude Desktop / Cursor / Cherry Studio / Windsurf / VS Code）
