@@ -1,0 +1,20 @@
+{
+  "_comment": "财报CT (https://caibaoct.com) — 主流 AI 客户端免 Key 接入配置速查 (Streamable HTTP 远程直连 + npx Stdio 桥接)",
+  "streamable_http_recommended": {
+    "mcpServers": {
+      "caibaoct-ashare": {
+        "type": "streamable-http",
+        "url": "https://caibaoct.com/mcp"
+      }
+    }
+  },
+  "npx_stdio_fallback": {
+    "mcpServers": {
+      "caibaoct-ashare": {
+        "command": "npx",
+        "args": ["-y", "caibaoct-mcp@latest"]
+      }
+    }
+  },
+  "claude_code_cli": "claude mcp add --transport http caibaoct-ashare https://caibaoct.com/mcp"
+}
