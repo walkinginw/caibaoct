@@ -1,0 +1,27 @@
+{
+  "name": "fastgpt-plugin-caibaoct-ashare",
+  "version": "9.0.0",
+  "description": "财报CT (caibaoct.com) — China A-Share Statutory Financial Forensics & Commodity Spread Radar Tool Set for FastGPT",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "fastgpt-plugin build --minify",
+    "check": "fastgpt-plugin check --entry . --output ./dist",
+    "pack": "fastgpt-plugin pack",
+    "test": "vitest run",
+    "type-check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@fastgpt-plugin/cli": "0.2.0",
+    "@fastgpt-plugin/sdk-factory": "0.0.1",
+    "typescript": "5.9.3",
+    "vitest": "4.0.18",
+    "zod": "4.6.6"
+  },
+  "engines": {
+    "node": ">=22",
+    "pnpm": ">=10"
+  },
+  "packageManager": "pnpm@10.28.2",
+  "license": "MIT"
+}
