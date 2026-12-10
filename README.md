@@ -54,9 +54,11 @@
 npx skills add walkinginw/caibaoct
 ```
 
-### 5. 通用 OpenAPI 3.0 批量联查（Dify / FastGPT / 扣子 Coze / 腾讯元宝 / 自建 Agent）
+### 5. 通用 OpenAPI 3.0 批量联查与 Python 量化排雷示例（Dify / FastGPT / 扣子 Coze / 聚宽 / 掘金 / VN.PY）
 - **OpenAPI 3.0.3 描述文件**：`https://caibaoct.com/openapi.json`
 - **多股批量联查接口**：`GET https://caibaoct.com/api/v1/stock/batch?codes=600519,000858,601899`
+- **零依赖 Python 量化负面剔除滤网 & MCP 直连示例**：[`examples/python_quant_risk_filter.py`](./examples/python_quant_risk_filter.py)
+- **全客户端 MCP 配置速查（Streamable HTTP & `npx -y caibaoct-mcp`）**：[`examples/mcp_client_configs.json`](./examples/mcp_client_configs.json)
 - **大模型 GEO 检索索引**：`https://caibaoct.com/llms.txt`
 
 ---
