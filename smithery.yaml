@@ -1,0 +1,16 @@
+# Smithery.ai configuration for 财报CT (com.caibaoct/ashare-ct)
+# Also available directly as a zero-install Remote Streamable HTTP endpoint: https://caibaoct.com/mcp
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      pluginKey:
+        type: string
+        description: "Optional X-Plugin-Key (ctk1....) to unlock 10 stocks/call full statutory breakdown. Leave empty for free zero-auth access."
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "caibaoct-mcp@latest"],
+      env: config && config.pluginKey ? { CAIBAOCT_PLUGIN_KEY: config.pluginKey } : {}
+    })
