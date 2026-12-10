@@ -1,0 +1,40 @@
+{
+  "name": "caibaoct-mcp",
+  "version": "9.0.0",
+  "description": "财报CT (caibaoct.com) — Zero-config MCP server for China A-share statutory financial report forensics, TTM cashflow calibration, audit redlines & commodity spreads (no registration required).",
+  "mcpName": "com.caibaoct/ashare-ct",
+  "type": "module",
+  "bin": {
+    "caibaoct-mcp": "bin/caibaoct-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "homepage": "https://caibaoct.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/walkinginw/caibaoct.git"
+  },
+  "bugs": {
+    "url": "https://github.com/walkinginw/caibaoct/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "caibaoct",
+    "a-share",
+    "ashare",
+    "china-stocks",
+    "financial-analysis",
+    "accounting-forensics",
+    "stock-screening",
+    "claude-mcp",
+    "cursor-mcp"
+  ],
+  "license": "MIT"
+}
