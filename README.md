@@ -3,6 +3,8 @@
 [![Official Website](https://img.shields.io/badge/Website-https%3A%2F%2Fcaibaoct.com-0F4C81)](https://caibaoct.com)
 [![Feishu Bitable Template](https://img.shields.io/badge/飞书多维表格-一键复制排雷母版-3370FF)](https://my.feishu.cn/base/RXtzb7IXcaFlRUsd0vqcsif967e)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-com.caibaoct%2Fashare--ct-0284C7)](https://registry.modelcontextprotocol.io)
+[![Glama MCP Connector](https://glama.ai/mcp/connectors/com.caibaoct/ashare-ct/badges/score.svg)](https://glama.ai/mcp/connectors/com.caibaoct/ashare-ct)
+[![Glama MCP Server](https://glama.ai/mcp/servers/walkinginw/caibaoct/badges/score.svg)](https://glama.ai/mcp/servers/walkinginw/caibaoct)
 [![OpenAPI 3.0](https://img.shields.io/badge/OpenAPI_3.0-caibaoct.com%2Fopenapi.json-0D9488)](https://caibaoct.com/openapi.json)
 [![Free & No Login](https://img.shields.io/badge/Free-无需注册_%C2%B7_持仓不出本机-16A34A)](https://caibaoct.com)
 
@@ -46,6 +48,7 @@
   2. `screen_stocks`：三大风险核查警示池（`white_horse_trap` 高预期背离观察池 / `silent_drop` 特质性研报静默断更池 / `redline` 治理与报表硬红线核查池）；
   3. `get_sector_commodity_radar`：申万行业风险分布与九大周期产业链期货双口径（当季累计均价对齐利润表 vs 近 20 日即期边际传导下季毛利）雷达。
 - **内置 3 套投研 Prompt 模板**：`portfolio_ct_audit` / `accounting_forensics_deep_dive` / `sector_commodity_margin_check`。
+- **Glama 在线目录与免安装测试**：可在 [Glama MCP Connector (`com.caibaoct/ashare-ct`)](https://glama.ai/mcp/connectors/com.caibaoct/ashare-ct) 或 [Glama MCP Server (`walkinginw/caibaoct`)](https://glama.ai/mcp/servers/walkinginw/caibaoct) 浏览完整工具参数与质量评分，并使用 [MCP Inspector](https://glama.ai/mcp/inspector) 在线交互实测；亦支持本地 Stdio 桥接 `npx -y caibaoct-mcp`（源码见本仓库 `bin/caibaoct-mcp.mjs`）。
 - *(可选：在官网底部点击「接入AI -> 免费申请 X-Plugin-Key」，在 `headers` 中添加 `"X-Plugin-Key": "ctk1...."` 可由单次 5 只核心结论升级至单次 10 只完整财报拆解。)*
 
 ### 4. Agent Skill 一键安装（Claude Code / Cursor / Codex / Antigravity / OpenClaw）
