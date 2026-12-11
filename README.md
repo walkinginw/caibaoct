@@ -53,9 +53,9 @@
 - *(可选：在官网底部点击「接入AI -> 免费申请 X-Plugin-Key」，在 `headers` 中添加 `"X-Plugin-Key": "ctk1...."` 可由单次 5 只核心结论升级至单次 10 只完整财报拆解。)*
 
 ### 4. DeepSeek Harness (`dsh`) 原生插件包 & Agent Skill 一键安装
-- **DeepSeek Harness (`dsh`) 原生插件包**（[`packages/dsh-caibaoct`](./packages/dsh-caibaoct)，含 4 个只读工具 `caibaoct_stock_ct` / `caibaoct_screen_pool` / `caibaoct_industry_radar` / `caibaoct_market_overview`、内置 `/caibaoct-ashare` 技能与可视化配置面板，零构建脚本免 `allowBuilds`）：
+- **DeepSeek Harness (`dsh`) 原生插件包**（[`dsh-caibaoct` on npm](https://www.npmjs.com/package/dsh-caibaoct) · 源码 [`packages/dsh-caibaoct`](./packages/dsh-caibaoct)，含 4 个只读工具 `caibaoct_stock_ct` / `caibaoct_screen_pool` / `caibaoct_industry_radar` / `caibaoct_market_overview`、内置 `/caibaoct-ashare` 技能与可视化配置面板，零构建脚本免 `allowBuilds`）：
   ```bash
-  dsh plugin --profile web add "github:walkinginw/caibaoct#path:/packages/dsh-caibaoct"
+  dsh plugin --profile web add dsh-caibaoct@9.0.0
   ```
 - **通用 Agent Skill**（Claude Code / Cursor / Codex / Antigravity / OpenClaw，源码见 [`skills/caibaoct-ashare/SKILL.md`](./skills/caibaoct-ashare/SKILL.md)）：
   ```bash
