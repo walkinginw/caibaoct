@@ -55,12 +55,9 @@
       "versions": [
         {
           "version": "9.0.0",
-          "publishTimestamp": 1796960940,
+          "publishTimestamp": 1796962294,
           "source": {
-            "type": "git",
-            "url": "https://github.com/walkinginw/caibaoct",
-            "commit": "01afa4cdf1383b825f4855ccf0b8deb1bd3c7787",
-            "path": "packages/dsh-caibaoct"
+            "type": "npm"
           },
           "engines": {
             "dsh": ">=0.1.0-rc.1 <1.0.0-0"
