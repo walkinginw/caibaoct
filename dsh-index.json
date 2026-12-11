@@ -1,0 +1,72 @@
+{
+  "format": 1,
+  "title": {
+    "en": "CaibaoCT Official DSH Plugin Index",
+    "zh": "财报CT 官方 DeepSeek Harness 插件源"
+  },
+  "description": {
+    "en": "Official DeepSeek Harness (dsh) plugin index for CaibaoCT (caibaoct.com) China A-share statutory financial forensics.",
+    "zh": "财报CT（caibaoct.com）A股公开法定财报排雷体检与周期商品期货双口径价差官方 DSH 插件索引源。"
+  },
+  "metadata": {
+    "categories": {
+      "tools": {
+        "title": {
+          "en": "Tools & Capabilities",
+          "zh": "工具与能力"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-caibaoct",
+      "title": {
+        "en": "CaibaoCT A-Share Financial Forensics",
+        "zh": "财报CT — A股法定财报排雷与期货价差"
+      },
+      "description": {
+        "en": "Read-only China A-share (5,500+ companies) statutory financial forensics: 4 tools and caibaoct-ashare skill for audit redlines, peer-calibrated TTM cashflow, and commodity spreads.",
+        "zh": "面向 5,500+ 家 A 股的公开法定财报排雷插件：含 4 个只读工具与 caibaoct-ashare 技能，核查审计硬红线、TTM 同业现金流分位与周期期货价差。"
+      },
+      "icon": "https://raw.githubusercontent.com/walkinginw/caibaoct/main/packages/dsh-caibaoct/assets/icon-180.png",
+      "author": "walkinginw",
+      "homepage": "https://caibaoct.com",
+      "repository": {
+        "url": "https://github.com/walkinginw/caibaoct",
+        "directory": "packages/dsh-caibaoct"
+      },
+      "metadata": {
+        "category": "tools",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "caibaoct",
+          "a-share",
+          "ashare",
+          "china-stocks",
+          "financial-analysis",
+          "accounting-forensics",
+          "commodity-futures",
+          "quant"
+        ]
+      },
+      "versions": [
+        {
+          "version": "9.0.0",
+          "publishTimestamp": 1796960546,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/walkinginw/caibaoct",
+            "commit": "831a28f35e93608183cf42144a95bf79b0eb890b",
+            "path": "packages/dsh-caibaoct"
+          },
+          "engines": {
+            "dsh": ">=0.1.0-rc.1 <1.0.0-0"
+          }
+        }
+      ]
+    }
+  ]
+}
