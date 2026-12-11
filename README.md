@@ -3,6 +3,7 @@
 [![Official Website](https://img.shields.io/badge/Website-https%3A%2F%2Fcaibaoct.com-0F4C81)](https://caibaoct.com)
 [![Feishu Bitable Template](https://img.shields.io/badge/飞书多维表格-一键复制排雷母版-3370FF)](https://my.feishu.cn/base/RXtzb7IXcaFlRUsd0vqcsif967e)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-com.caibaoct%2Fashare--ct-0284C7)](https://registry.modelcontextprotocol.io)
+[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek_Harness-dsh--caibaoct-0EA5E9)](./packages/dsh-caibaoct)
 [![Glama MCP Connector](https://glama.ai/mcp/connectors/com.caibaoct/ashare-ct/badges/score.svg)](https://glama.ai/mcp/connectors/com.caibaoct/ashare-ct)
 [![Glama MCP Server](https://glama.ai/mcp/servers/walkinginw/caibaoct/badges/score.svg)](https://glama.ai/mcp/servers/walkinginw/caibaoct)
 [![OpenAPI 3.0](https://img.shields.io/badge/OpenAPI_3.0-caibaoct.com%2Fopenapi.json-0D9488)](https://caibaoct.com/openapi.json)
@@ -51,11 +52,15 @@
 - **Glama 在线目录与免安装测试**：可在 [Glama MCP Connector (`com.caibaoct/ashare-ct`)](https://glama.ai/mcp/connectors/com.caibaoct/ashare-ct) 或 [Glama MCP Server (`walkinginw/caibaoct`)](https://glama.ai/mcp/servers/walkinginw/caibaoct) 浏览完整工具参数与质量评分，并使用 [MCP Inspector](https://glama.ai/mcp/inspector) 在线交互实测；亦支持本地 Stdio 桥接 `npx -y caibaoct-mcp`（源码见本仓库 `bin/caibaoct-mcp.mjs`）。
 - *(可选：在官网底部点击「接入AI -> 免费申请 X-Plugin-Key」，在 `headers` 中添加 `"X-Plugin-Key": "ctk1...."` 可由单次 5 只核心结论升级至单次 10 只完整财报拆解。)*
 
-### 4. Agent Skill 一键安装（Claude Code / Cursor / Codex / Antigravity / OpenClaw）
-本仓库已内置标准 [`skills/caibaoct-ashare/SKILL.md`](./skills/caibaoct-ashare/SKILL.md)，支持一行命令安装技能：
-```bash
-npx skills add walkinginw/caibaoct
-```
+### 4. DeepSeek Harness (`dsh`) 原生插件包 & Agent Skill 一键安装
+- **DeepSeek Harness (`dsh`) 原生插件包**（[`packages/dsh-caibaoct`](./packages/dsh-caibaoct)，含 4 个只读工具 `caibaoct_stock_ct` / `caibaoct_screen_pool` / `caibaoct_industry_radar` / `caibaoct_market_overview`、内置 `/caibaoct-ashare` 技能与可视化配置面板，零构建脚本免 `allowBuilds`）：
+  ```bash
+  dsh plugin --profile web add "github:walkinginw/caibaoct#path:/packages/dsh-caibaoct"
+  ```
+- **通用 Agent Skill**（Claude Code / Cursor / Codex / Antigravity / OpenClaw，源码见 [`skills/caibaoct-ashare/SKILL.md`](./skills/caibaoct-ashare/SKILL.md)）：
+  ```bash
+  npx skills add walkinginw/caibaoct
+  ```
 
 ### 5. 通用 OpenAPI 3.0 批量联查与 Python 量化排雷示例（Dify / FastGPT / 扣子 Coze / 聚宽 / 掘金 / VN.PY）
 - **OpenAPI 3.0.3 描述文件**：`https://caibaoct.com/openapi.json`
