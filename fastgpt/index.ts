@@ -29,7 +29,7 @@ async function callMcpTool(
 ): Promise<string> {
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
-    Accept: 'application/json, text/event-stream',
+    Accept: 'application/json',
     'User-Agent': 'CaibaoCT-FastGPT-Plugin/9.0 (+https://caibaoct.com)'
   };
   if (accessCredential && accessCredential.trim()) {
@@ -38,6 +38,7 @@ async function callMcpTool(
   const res = await fetch(`${BASE_URL}/mcp`, {
     method: 'POST',
     headers,
+    signal: AbortSignal.timeout(20_000),
     body: JSON.stringify({
       jsonrpc: '2.0',
       id: 1,
@@ -49,10 +50,21 @@ async function callMcpTool(
     throw new Error(`CaibaoCT MCP HTTP ${res.status}`);
   }
   const data = (await res.json()) as {
-    result?: { content?: Array<{ text?: string }> };
+    error?: { code?: number; message?: string };
+    result?: { isError?: boolean; content?: Array<{ text?: string }> };
   };
+  if (data.error) {
+    throw new Error(data.error.message || `CaibaoCT MCP JSON-RPC error (${data.error.code ?? 'unknown'})`);
+  }
   const blocks = data.result?.content ?? [];
-  return blocks.map((b) => b.text ?? '').filter(Boolean).join('\n\n');
+  const text = blocks.map((b) => b.text ?? '').filter(Boolean).join('\n\n');
+  if (data.result?.isError) {
+    throw new Error(text || `CaibaoCT MCP tool '${toolName}' execution failed`);
+  }
+  if (!text) {
+    throw new Error(`CaibaoCT MCP tool '${toolName}' returned empty content`);
+  }
+  return text;
 }
 
 const getStockCtHandler = createToolHandler({
@@ -162,6 +174,7 @@ export default defineToolSet({
     tags: ['finance', 'search'],
     permission: []
   },
+  secretSchema,
   children: [
     {
       id: 'getStockCt',
