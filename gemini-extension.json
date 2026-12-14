@@ -1,0 +1,11 @@
+{
+  "name": "caibaoct-ashare",
+  "version": "9.0.0",
+  "description": "China A-share (5,500+ listed companies) statutory financial report forensics, peer-calibrated TTM cashflow diagnostics, audit hard-redline screening & commodity futures spread radar via caibaoct.com.",
+  "mcpServers": {
+    "caibaoct-ashare": {
+      "httpUrl": "https://caibaoct.com/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
