@@ -16,12 +16,37 @@
       "sizes": [
         "any"
       ]
+    },
+    {
+      "src": "https://raw.githubusercontent.com/walkinginw/caibaoct/main/assets/logo-400.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "400x400"
+      ]
     }
   ],
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://caibaoct.com/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "caibaoct-mcp",
+      "version": "9.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "CAIBAOCT_PLUGIN_KEY",
+          "description": "Optional free stateless X-Plugin-Key (default keyless mode works out of the box for 5 stocks/call; key unlocks 10 stocks/call full breakdown).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
     }
   ]
 }
