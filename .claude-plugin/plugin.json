@@ -1,0 +1,26 @@
+{
+  "name": "caibaoct-ashare",
+  "displayName": "财报CT — China A-Share Financial Forensics & Commodity Radar",
+  "version": "9.0.0",
+  "description": "Free, zero-auth China A-share (5,500+ listed companies) statutory financial report forensics, peer-calibrated TTM cashflow diagnostics, deposit-loan denoising, audit hard-redline screening, and Shenwan commodity futures spread radar.",
+  "author": {
+    "name": "walkinginw",
+    "email": "walkinginw@users.noreply.github.com",
+    "url": "https://caibaoct.com"
+  },
+  "homepage": "https://caibaoct.com",
+  "repository": "https://github.com/walkinginw/caibaoct",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "a-share",
+    "ashare",
+    "china-stocks",
+    "financial-analysis",
+    "accounting-forensics",
+    "quant",
+    "commodity-futures"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json"
+}
