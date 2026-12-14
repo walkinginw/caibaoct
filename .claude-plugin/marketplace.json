@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "caibaoct-marketplace",
+  "version": "9.0.0",
+  "description": "Official Claude Code plugin marketplace for 财报CT (caibaoct.com) — China A-share statutory financial report forensics, peer-calibrated TTM cashflow diagnostics & commodity spread radar.",
+  "owner": {
+    "name": "walkinginw",
+    "email": "walkinginw@users.noreply.github.com",
+    "url": "https://caibaoct.com"
+  },
+  "plugins": [
+    {
+      "name": "caibaoct-ashare",
+      "description": "Free, zero-auth China A-share (5,500+ listed companies) statutory financial report forensics, TTM cashflow calibration, audit hard-redline screening & commodity futures spread radar.",
+      "version": "9.0.0",
+      "category": "productivity",
+      "source": "./"
+    }
+  ]
+}
