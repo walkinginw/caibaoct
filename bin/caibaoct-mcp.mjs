@@ -9,8 +9,35 @@
  */
 import readline from "node:readline";
 
+const VERSION = "9.0.0";
 const ENDPOINT = process.env.CAIBAOCT_MCP_URL || "https://caibaoct.com/mcp";
 const PLUGIN_KEY = (process.env.CAIBAOCT_PLUGIN_KEY || process.env.X_PLUGIN_KEY || "").trim();
+
+const cliArgs = process.argv.slice(2);
+if (cliArgs.includes("--version") || cliArgs.includes("-v") || cliArgs.includes("-V")) {
+  process.stdout.write(`${VERSION}\n`);
+  process.exit(0);
+}
+if (cliArgs.includes("--help") || cliArgs.includes("-h")) {
+  process.stdout.write(
+    [
+      `caibaoct-mcp v${VERSION} — 财报CT (https://caibaoct.com) Stdio-to-Streamable-HTTP MCP Bridge`,
+      "Official MCP Registry ID: com.caibaoct/ashare-ct",
+      "",
+      "Usage:",
+      "  npx -y caibaoct-mcp              Start MCP JSON-RPC stdio bridge to https://caibaoct.com/mcp",
+      "  npx -y caibaoct-mcp --version    Print version and exit immediately",
+      "  npx -y caibaoct-mcp --help       Print this help message and exit immediately",
+      "",
+      "Environment Variables (Optional):",
+      "  CAIBAOCT_PLUGIN_KEY              Optional free X-Plugin-Key unlocking 10 stocks/call full breakdown",
+      "  CAIBAOCT_MCP_URL                 Override remote MCP endpoint (default: https://caibaoct.com/mcp)",
+      "",
+    ].join("\n"),
+  );
+  process.exit(0);
+}
+
 let sessionId = "";
 
 async function forwardJsonRpc(rawLine) {
@@ -40,7 +67,7 @@ async function forwardJsonRpc(rawLine) {
   const headers = {
     "Content-Type": "application/json",
     Accept: "application/json, text/event-stream",
-    "User-Agent": "caibaoct-mcp-stdio-bridge/9.0.0 (+https://caibaoct.com)",
+    "User-Agent": `caibaoct-mcp-stdio-bridge/${VERSION} (+https://caibaoct.com)`,
   };
   if (PLUGIN_KEY) {
     headers["X-Plugin-Key"] = PLUGIN_KEY;
@@ -91,7 +118,7 @@ async function forwardJsonRpc(rawLine) {
           id: parsed?.id ?? null,
           error: {
             code: -32603,
-            message: `Failed to reach https://caibaoct.com/mcp: ${err instanceof Error ? err.message : String(err)}`,
+            message: `Failed to reach ${ENDPOINT}: ${err instanceof Error ? err.message : String(err)}`,
           },
         }) + "\n",
       );
