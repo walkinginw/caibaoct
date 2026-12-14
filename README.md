@@ -52,22 +52,33 @@
 - **Glama 在线目录与免安装测试**：可在 [Glama MCP Connector (`com.caibaoct/ashare-ct`)](https://glama.ai/mcp/connectors/com.caibaoct/ashare-ct) 或 [Glama MCP Server (`walkinginw/caibaoct`)](https://glama.ai/mcp/servers/walkinginw/caibaoct) 浏览完整工具参数与质量评分，并使用 [MCP Inspector](https://glama.ai/mcp/inspector) 在线交互实测；亦支持本地 Stdio 桥接 `npx -y caibaoct-mcp`（源码见本仓库 `bin/caibaoct-mcp.mjs`）。
 - *(可选：在官网底部点击「接入AI -> 免费申请 X-Plugin-Key」，在 `headers` 中添加 `"X-Plugin-Key": "ctk1...."` 可由单次 5 只核心结论升级至单次 10 只完整财报拆解。)*
 
-### 4. DeepSeek Harness (`dsh`) 原生插件包 & Agent Skill 一键安装
-- **DeepSeek Harness (`dsh`) 原生插件包**（[`dsh-caibaoct` on npm](https://www.npmjs.com/package/dsh-caibaoct) · 源码 [`packages/dsh-caibaoct`](./packages/dsh-caibaoct)，含 4 个只读工具 `caibaoct_stock_ct` / `caibaoct_screen_pool` / `caibaoct_industry_radar` / `caibaoct_market_overview`、内置 `/caibaoct-ashare` 技能与可视化配置面板，零构建脚本免 `allowBuilds`）：
-  ```bash
-  dsh plugin --profile web add dsh-caibaoct@9.0.0
-  ```
-- **通用 Agent Skill**（Claude Code / Cursor / Codex / Antigravity / OpenClaw，源码见 [`skills/caibaoct-ashare/SKILL.md`](./skills/caibaoct-ashare/SKILL.md)）：
-  ```bash
-  npx skills add walkinginw/caibaoct
-  ```
+### 4. 一仓通吃 8 大 AI 宿主与 Python 量化生态（一键安装速查）
 
-### 5. 通用 OpenAPI 3.0 批量联查与 Python 量化排雷示例（Dify / FastGPT / 扣子 Coze / 聚宽 / 掘金 / VN.PY）
-- **OpenAPI 3.0.3 描述文件**：`https://caibaoct.com/openapi.json`
+| 目标 AI 客户端 / 量化宿主 | 一键接入命令 | 仓库内对应标准构件 |
+| :--- | :--- | :--- |
+| **Claude Desktop / Cursor / Cherry Studio / Zed** (`stdio`) | `npx -y caibaoct-mcp` | `package.json` + `bin/caibaoct-mcp.mjs` |
+| **Claude Code 原生插件市场**（自动挂载 `/mcp` + `SKILL.md`） | `/plugin marketplace add walkinginw/caibaoct` | `.claude-plugin/plugin.json` + `marketplace.json` + `.mcp.json` |
+| **Vercel `skills.sh` / ClawHub / SkillHub 技能生态** | `npx skills add walkinginw/caibaoct` | `skills/caibaoct-ashare/SKILL.md` |
+| **Google Gemini CLI Extensions** | `gemini extensions install https://github.com/walkinginw/caibaoct` | `gemini-extension.json` + `GEMINI.md` |
+| **Cline VS Code MCP 市场 & Glama 容器满分扫描** | Cline 侧边栏搜索 `CaibaoCT`（自动读取安装指南） | `llms-install.md` + `assets/logo-400.png` + `Dockerfile` |
+| **Python `uvx` & 聚宽/掘金/VN.PY 量化负向剔除滤网** | `uvx --from git+https://github.com/walkinginw/caibaoct caibaoct-mcp` | `pyproject.toml` + `python/caibaoct/`（纯标准库零依赖） |
+| **DeepSeek Harness (`dsh`) 原生插件包** | `dsh plugin --profile web add dsh-caibaoct` | `packages/dsh-caibaoct` + `dsh-index.json` |
+| **FastGPT / Dify / OpenAPI 3.0 工作流** | 导入 `https://caibaoct.com/openapi.json` | `fastgpt/` + `.well-known/ai-plugin.json` |
+
+### 5. 通用 OpenAPI 3.0 批量联查与 Python 量化排雷包（Dify / FastGPT / 聚宽 / 掘金 / VN.PY）
+- **OpenAPI 3.0.3 描述文件**：`https://caibaoct.com/openapi.json`（只读 `x-openai-isConsequential: false`，兼容 Custom GPT Actions）
 - **多股批量联查接口**：`GET https://caibaoct.com/api/v1/stock/batch?codes=600519,000858,601899`
-- **零依赖 Python 量化负面剔除滤网 & MCP 直连示例**：[`examples/python_quant_risk_filter.py`](./examples/python_quant_risk_filter.py)
-- **全客户端 MCP 配置速查（Streamable HTTP & `npx -y caibaoct-mcp`）**：[`examples/mcp_client_configs.json`](./examples/mcp_client_configs.json)
-- **大模型 GEO 检索索引**：`https://caibaoct.com/llms.txt`
+- **零依赖 Python 包安装与量化候选池硬红线剔除**：
+  ```bash
+  pip install "git+https://github.com/walkinginw/caibaoct.git"
+  caibaoct filter 600519 002594 002031
+  ```
+  ```python
+  from caibaoct import filter_candidate_pool
+  passed_codes, vetoed_details = filter_candidate_pool(["600519.XSHG", "002594.XSHE", "002031.XSHE"])
+  ```
+- **零依赖单文件示例与客户端配置**：[`examples/python_quant_risk_filter.py`](./examples/python_quant_risk_filter.py) · [`examples/mcp_client_configs.json`](./examples/mcp_client_configs.json)
+- **大模型单次全市场快照与方法论白皮书**：`https://caibaoct.com/llms-full.txt` · `https://caibaoct.com/methodology`
 
 ---
 
