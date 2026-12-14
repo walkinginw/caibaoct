@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "caibaoct"
+version = "9.0.0"
+description = "财报CT (caibaoct.com) — Zero-dependency Python MCP bridge & China A-share statutory financial hard-redline negative filter for quantitative research"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+  { name = "walkinginw", email = "walkinginw@users.noreply.github.com" }
+]
+keywords = [
+  "mcp",
+  "mcp-server",
+  "a-share",
+  "ashare",
+  "china-stocks",
+  "quant",
+  "financial-forensics",
+  "caibaoct"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Office/Business :: Financial :: Investment"
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://caibaoct.com"
+Documentation = "https://caibaoct.com/methodology"
+Repository = "https://github.com/walkinginw/caibaoct"
+Issues = "https://github.com/walkinginw/caibaoct/issues"
+
+[project.scripts]
+caibaoct-mcp = "caibaoct.cli:main_mcp"
+caibaoct = "caibaoct.cli:main_cli"
+
+[tool.setuptools.package-dir]
+"" = "python"
+
+[tool.setuptools.packages.find]
+where = ["python"]
