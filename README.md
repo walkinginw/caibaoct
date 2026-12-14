@@ -3,6 +3,7 @@
 [![Official Website](https://img.shields.io/badge/Website-https%3A%2F%2Fcaibaoct.com-0F4C81)](https://caibaoct.com)
 [![Feishu Bitable Template](https://img.shields.io/badge/飞书多维表格-一键复制排雷母版-3370FF)](https://my.feishu.cn/base/RXtzb7IXcaFlRUsd0vqcsif967e)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-com.caibaoct%2Fashare--ct-0284C7)](https://registry.modelcontextprotocol.io)
+[![PyPI caibaoct](https://img.shields.io/pypi/v/caibaoct?label=PyPI%20caibaoct&color=0D9488)](https://pypi.org/project/caibaoct/)
 [![DeepSeek Harness](https://img.shields.io/badge/DeepSeek_Harness-dsh--caibaoct-0EA5E9)](./packages/dsh-caibaoct)
 [![Glama MCP Connector](https://glama.ai/mcp/connectors/com.caibaoct/ashare-ct/badges/score.svg)](https://glama.ai/mcp/connectors/com.caibaoct/ashare-ct)
 [![Glama MCP Server](https://glama.ai/mcp/servers/walkinginw/caibaoct/badges/score.svg)](https://glama.ai/mcp/servers/walkinginw/caibaoct)
@@ -61,16 +62,16 @@
 | **Vercel `skills.sh` / ClawHub / SkillHub 技能生态** | `npx skills add walkinginw/caibaoct` | `skills/caibaoct-ashare/SKILL.md` |
 | **Google Gemini CLI Extensions** | `gemini extensions install https://github.com/walkinginw/caibaoct` | `gemini-extension.json` + `GEMINI.md` |
 | **Cline VS Code MCP 市场 & Glama 容器满分扫描** | Cline 侧边栏搜索 `CaibaoCT`（自动读取安装指南） | `llms-install.md` + `assets/logo-400.png` + `Dockerfile` |
-| **Python `uvx` & 聚宽/掘金/VN.PY 量化负向剔除滤网** | `uvx --from git+https://github.com/walkinginw/caibaoct caibaoct-mcp` | `pyproject.toml` + `python/caibaoct/`（纯标准库零依赖） |
+| **Python PyPI / `uvx` & 聚宽/掘金/VN.PY 量化负向剔除滤网** | `pip install caibaoct` / `uvx --from caibaoct caibaoct-mcp` | `pyproject.toml` + `python/caibaoct/`（纯标准库零依赖） |
 | **DeepSeek Harness (`dsh`) 原生插件包** | `dsh plugin --profile web add dsh-caibaoct` | `packages/dsh-caibaoct` + `dsh-index.json` |
 | **FastGPT / Dify / OpenAPI 3.0 工作流** | 导入 `https://caibaoct.com/openapi.json` | `fastgpt/` + `.well-known/ai-plugin.json` |
 
 ### 5. 通用 OpenAPI 3.0 批量联查与 Python 量化排雷包（Dify / FastGPT / 聚宽 / 掘金 / VN.PY）
 - **OpenAPI 3.0.3 描述文件**：`https://caibaoct.com/openapi.json`（只读 `x-openai-isConsequential: false`，兼容 Custom GPT Actions）
 - **多股批量联查接口**：`GET https://caibaoct.com/api/v1/stock/batch?codes=600519,000858,601899`
-- **零依赖 Python 包安装与量化候选池硬红线剔除**：
+- **零依赖官方 PyPI 包安装与量化候选池硬红线剔除（[pypi.org/project/caibaoct](https://pypi.org/project/caibaoct/)）**：
   ```bash
-  pip install "git+https://github.com/walkinginw/caibaoct.git"
+  pip install caibaoct
   caibaoct filter 600519 002594 002031
   ```
   ```python
