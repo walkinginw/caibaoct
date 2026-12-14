@@ -50,7 +50,7 @@ If the host MCP client only supports `stdio` transport, use the official zero-de
 }
 ```
 
-Or via Python `uvx` (zero third-party pip dependencies, Python `>=3.9`):
+Or via Python `uvx` from official PyPI (`caibaoct`, zero third-party pip dependencies, Python `>=3.9`):
 
 ```json
 {
@@ -59,7 +59,7 @@ Or via Python `uvx` (zero third-party pip dependencies, Python `>=3.9`):
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/walkinginw/caibaoct",
+        "caibaoct",
         "caibaoct-mcp"
       ]
     }
