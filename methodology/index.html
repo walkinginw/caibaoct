@@ -1,0 +1,843 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="CaibaoCT (caibaoct.com) Official Developer & Statutory Financial Forensics Documentation: Keyless Remote MCP Server, OpenAPI 3.0, Python/TypeScript SDK, 5 Hard-Redline Cninfo Footnote Verification Guide, Rolling TTM Cashflow Calibration & Pre-Disclosure SHA-256 Seals.">
+      
+      
+        <meta name="author" content="CaibaoCT Research">
+      
+      
+        <link rel="canonical" href="https://walkinginw.github.io/caibaoct/methodology/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../five-hard-redlines-audit-guide/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>排雷方法论白皮书 (Methodology) - 财报CT (caibaoct.com) 开发者与法定财报排雷方法论文档</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#a-ttm" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href=".." title="财报CT (caibaoct.com) 开发者与法定财报排雷方法论文档" class="md-header__button md-logo" aria-label="财报CT (caibaoct.com) 开发者与法定财报排雷方法论文档" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            财报CT (caibaoct.com) 开发者与法定财报排雷方法论文档
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              排雷方法论白皮书 (Methodology)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="light-blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="light-blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_1">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/walkinginw/caibaoct" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    walkinginw/caibaoct
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="财报CT (caibaoct.com) 开发者与法定财报排雷方法论文档" class="md-nav__button md-logo" aria-label="财报CT (caibaoct.com) 开发者与法定财报排雷方法论文档" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    财报CT (caibaoct.com) 开发者与法定财报排雷方法论文档
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/walkinginw/caibaoct" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    walkinginw/caibaoct
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    总览与架构 (Overview)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    排雷方法论白皮书 (Methodology)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    排雷方法论白皮书 (Methodology)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、 四档客观状态与「纯硬红线一票否决」合规锁
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、 跨年滚动四季 TTM 同业现金流校准
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、 四档市值校准卖方研报「特质性静默断更」基线
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vs-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、 九大周期商品期货链「当季均价 vs 近 20 日即期边际」双口径规格
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#201902-202611" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        五、 2019.02 – 2026.11 含已退市公司防穿越盲测摘要
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../five-hard-redlines-audit-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    五大硬红线巨潮附注自查 (Audit Guide)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp-and-ai-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    免Key MCP与AI接入 (MCP & Agents)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-sdk-and-openapi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python/TS SDK与OpenAPI (SDK & API)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cryptographic-seals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    事前SHA-256电子封条验真 (Cryptographic Seals)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、 四档客观状态与「纯硬红线一票否决」合规锁
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ttm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、 跨年滚动四季 TTM 同业现金流校准
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、 四档市值校准卖方研报「特质性静默断更」基线
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vs-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、 九大周期商品期货链「当季均价 vs 近 20 日即期边际」双口径规格
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#201902-202611" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        五、 2019.02 – 2026.11 含已退市公司防穿越盲测摘要
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="a-ttm">A股公开法定财报排雷方法论、跨年 TTM 校准与九大周期双口径架构<a class="headerlink" href="#a-ttm" title="Permanent link">&para;</a></h1>
+<p><a href="https://caibaoct.com/stock/600519?utm_source=docs_site"><img alt="Live Statutory Signal Badge (600519)" src="https://caibaoct.com/badge/stock/600519.svg" /></a></p>
+<p>本章与官网常青权威白皮书 <strong><a href="https://caibaoct.com/methodology">https://caibaoct.com/methodology</a></strong> 保持口径严格同步（最新动态截面：<code>2026-12-24</code>，覆盖沪深北 <strong>5583</strong> 家上市公司）。如需查询具体行业与单股实时诊断，请访问 <strong><a href="https://caibaoct.com/directory">全市场排雷目录</a></strong> 或 <strong><a href="https://caibaoct.com/?utm_source=docs_site">财报CT交互工作台</a></strong>。</p>
+<hr />
+<h2 id="_1">一、 四档客观状态与「纯硬红线一票否决」合规锁<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>财报CT严守<strong>「纯客观法定数据展示与历史统计分布对比（只做排雷减法，零证券买卖建议）」</strong>边界：</p>
+<ul>
+<li><strong>🔴 高危（<code>danger</code> · 当前 380 家）</strong>：100% 由五类公开法定硬红线一票否决触发（保留/否定/无法表示审计意见、<code>ST/*ST</code> 风险警示、去噪后异常存贷双高伴 TTM 现金流背离、刚性短债偿付缺口、极端高比例质押）。<strong>高危标的统一仅列示触发红线项数与法定核查出处，绝不输出数字健康分（<code>health_score = null</code>）</strong>。</li>
+<li><strong>🟡 观察（<code>watch</code> · 当前 2749 家）</strong>：未触发硬红线，但存在带强调事项段（含持续经营重大不确定性段落）无保留审计意见、审慎换所、连续 4 季扣非亏损或 TTM 扣非/归母为负、市值校准后近 90 天券商研报特质性静默断更，或市场一致预期与 TTM 现金流背离。</li>
+<li><strong>🟢 稳健（<code>safe</code> · 当前 2337 家）</strong>：标准无保留审计意见、未触发资产负债与治理硬红线、TTM 扣非盈利为正且同业现金流分位处于常规缓冲区间。</li>
+<li><strong>⚪ 金融企业会计准则 · 暂不评分（<code>unrated</code> · 当前 117 家）</strong>：银行、保险、证券及多元金融机构的负债结构不适用工商企业自由现金流与存贷双高公式，系统按申万金融分类物理隔离，仅客观列示 ROE、PB、股息率与审计意见。</li>
+</ul>
+<hr />
+<h2 id="ttm">二、 跨年滚动四季 TTM 同业现金流校准<a class="headerlink" href="#ttm" title="Permanent link">&para;</a></h2>
+<p>为消除政企结算型行业前三季度季节性垫资导致的假阳性误报，所有现金流比率统一采用跨年滚动四个完整季度：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>TTM 科目值 = 当年累计披露值 (如 2026Q1-Q3) + 上一完整会计年度年报值 (2025FY) - 上年同期累计披露值 (2025Q1-Q3)
+</code></pre></div>
+<p>并在<strong>最新申万一级行业（共 31 个标准一级行业）</strong>内部计算销售收现比（<code>销售商品、提供劳务收到的现金 / 营业收入</code>）与经营净现比（<code>经营活动现金流量净额 / 归母净利润</code>）横截面分位；对微利基数极小的公司显式标注 <code>微利基数极小不适用</code>，防止分母趋零引发极端比率失真。</p>
+<hr />
+<h2 id="_2">三、 四档市值校准卖方研报「特质性静默断更」基线<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>为剥离公募降佣背景下微盘股研报普遍收缩的行业系统性噪音，系统按实时总市值划分为四档建立近 90 天活跃留存基线：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">市值分档</th>
+<th style="text-align: center;">公司总数</th>
+<th style="text-align: center;">近 1 年有覆盖家数</th>
+<th style="text-align: center;">近 90 天活跃留存率</th>
+<th style="text-align: center;">行业自然断更基线</th>
+<th style="text-align: center;">覆盖样本平均机构数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>大盘股(≥300亿)</strong></td>
+<td style="text-align: center;">565</td>
+<td style="text-align: center;">556</td>
+<td style="text-align: center;">94.6%</td>
+<td style="text-align: center;">5.4%</td>
+<td style="text-align: center;">18.7 家</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>中盘股(100-300亿)</strong></td>
+<td style="text-align: center;">1016</td>
+<td style="text-align: center;">897</td>
+<td style="text-align: center;">84.4%</td>
+<td style="text-align: center;">15.6%</td>
+<td style="text-align: center;">9.6 家</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>小盘股(50-100亿)</strong></td>
+<td style="text-align: center;">1248</td>
+<td style="text-align: center;">852</td>
+<td style="text-align: center;">72.9%</td>
+<td style="text-align: center;">27.1%</td>
+<td style="text-align: center;">5.7 家</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>微盘股(&lt;50亿)</strong></td>
+<td style="text-align: center;">2754</td>
+<td style="text-align: center;">978</td>
+<td style="text-align: center;">55.0%</td>
+<td style="text-align: center;">45.0%</td>
+<td style="text-align: center;">3.5 家</td>
+</tr>
+</tbody>
+</table>
+<p>仅当原本处于多家机构持续覆盖状态的标的在同市值档位内发生显著超出自然基线的骤然归零时，才标记为「特质性研报静默断更」观察项。</p>
+<hr />
+<h2 id="vs-20">四、 九大周期商品期货链「当季均价 vs 近 20 日即期边际」双口径规格<a class="headerlink" href="#vs-20" title="Permanent link">&para;</a></h2>
+<p>制造业存货结转普遍采用移动加权平均法，即期原料价格脉冲传导至利润表毛利率通常存在 <strong>20–90 天库存时滞</strong>。系统对现役九大期货链（覆盖 37 个连续主力合约）严格解耦上游资源卖方与下游制造买方：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">现役九大期货链</th>
+<th style="text-align: left;">底层连续主力合约构成</th>
+<th style="text-align: left;">数值展示口径</th>
+<th style="text-align: left;">上下游毛利传导方向</th>
+<th style="text-align: left;">关联申万一级行业</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1. <strong>黑色冶金 · 吨钢毛利价差</strong></td>
+<td style="text-align: left;"><code>螺纹钢(RB.SHF)/热卷(HC.SHF) − 0.65×铁矿石(I.DCE) − 0.35×焦炭(J.DCE)/焦煤(JM.DCE)</code></td>
+<td style="text-align: left;">加工价差变动</td>
+<td style="text-align: left;">加工价差同向传导（成材减矿焦炉料）</td>
+<td style="text-align: left;">钢铁</td>
+</tr>
+<tr>
+<td style="text-align: left;">2. <strong>基础化工 · 烯烃聚酯加工价差</strong></td>
+<td style="text-align: left;"><code>PTA/甲醇/PVC/PP/尿素/纯碱 − 0.60×原油(SC.INE)/燃料油(FU.SHF) − 0.40×焦煤/焦炭</code></td>
+<td style="text-align: left;">加工价差变动</td>
+<td style="text-align: left;">加工价差同向传导（化工品减油煤原料）</td>
+<td style="text-align: left;">基础化工、石油石化</td>
+</tr>
+<tr>
+<td style="text-align: left;">3. <strong>有色与贵金属 · 矿冶价格景气指数</strong></td>
+<td style="text-align: left;"><code>沪铜(CU.SHF)/沪铝(AL.SHF)/沪锌(ZN.SHF)/沪锡(SN.SHF)/沪金(AU.SHF)/沪银(AG.SHF) 原始均价</code></td>
+<td style="text-align: left;">原始期货均价涨跌</td>
+<td style="text-align: left;">上游资源同向传导（原始金属价格 → 矿冶销售毛利）</td>
+<td style="text-align: left;">有色金属</td>
+</tr>
+<tr>
+<td style="text-align: left;">4. <strong>农牧养殖 · 生猪自繁自养价差</strong></td>
+<td style="text-align: left;"><code>生猪主力(LH.DCE) − 0.65×玉米(C.DCE) − 0.35×豆粕(M.DCE)</code></td>
+<td style="text-align: left;">加工价差变动</td>
+<td style="text-align: left;">养殖价差同向传导（生猪减玉米豆粕饲料）</td>
+<td style="text-align: left;">农林牧渔</td>
+</tr>
+<tr>
+<td style="text-align: left;">5. <strong>建材家居 · 浮法玻璃减纯碱燃料价差</strong></td>
+<td style="text-align: left;"><code>浮法玻璃(FG.ZCE) − 0.60×纯碱(SA.ZCE) − 0.40×燃料油(FU.SHF)/焦煤(JM.DCE)</code></td>
+<td style="text-align: left;">加工价差变动</td>
+<td style="text-align: left;">加工价差同向传导（浮法玻璃减纯碱燃料）</td>
+<td style="text-align: left;">建筑材料</td>
+</tr>
+<tr>
+<td style="text-align: left;">6. <strong>中游制造 · 铜铝钢塑原料价格篮子</strong></td>
+<td style="text-align: left;"><code>0.35×钢材(RB/HC) + 0.35×铜铝(CU/AL) + 0.30×塑胶(PP/PVC/RU) 原始价格篮子（对下游制造呈反向成本传导）</code></td>
+<td style="text-align: left;">原始期货均价涨跌</td>
+<td style="text-align: left;">下游买方反向传导（原始原料回落 → 制造采购成本缓释）</td>
+<td style="text-align: left;">机械设备、汽车、家用电器</td>
+</tr>
+<tr>
+<td style="text-align: left;">7. <strong>新能源链 · 碳酸锂与工业硅价格指数</strong></td>
+<td style="text-align: left;"><code>广期所碳酸锂(LC.GFE) + 工业硅(SI.GFE) + 沪镍(NI.SHF) 原始价格篮子（上游矿硅端同向、下游电池整车买方反向）</code></td>
+<td style="text-align: left;">原始期货均价涨跌</td>
+<td style="text-align: left;">上下游双向解耦（上游矿硅销售同向 / 下游电池整车采购反向）</td>
+<td style="text-align: left;">电力设备、有色金属、汽车</td>
+</tr>
+<tr>
+<td style="text-align: left;">8. <strong>造纸轻工 · 漂针木浆期货价格指数</strong></td>
+<td style="text-align: left;"><code>上期所纸浆主力(SP.SHF) 原始期货价格（对下游造纸与纸包装买方呈反向成本传导）</code></td>
+<td style="text-align: left;">原始期货均价涨跌</td>
+<td style="text-align: left;">下游买方反向传导（原始浆价回落 → 造纸成本缓释）</td>
+<td style="text-align: left;">轻工制造</td>
+</tr>
+<tr>
+<td style="text-align: left;">9. <strong>火电公用 · 煤焦燃料代理价格指数</strong></td>
+<td style="text-align: left;"><code>大商所焦煤(JM.DCE)/焦炭(J.DCE) 原始价格篮子（郑商所动力煤流动性受限下的煤系燃料方向代理，对下游火电热力呈反向成本传导）</code></td>
+<td style="text-align: left;">原始期货均价涨跌</td>
+<td style="text-align: left;">下游买方反向传导（煤焦代理涨价 → 火电热力燃料承压）</td>
+<td style="text-align: left;">公用事业</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>窗口 A（<code>q4_avg_qoq_chg</code>）</strong>：当季至今累计日均价（或加工价差）对比上季整季日均价，对齐当季利润表毛利率与期末存货跌价准备测试；</li>
+<li><strong>窗口 B（<code>spot_20d_chg</code> &amp; <code>yoy_chg</code>）</strong>：近 20 交易日即期边际脉冲与 242 交易日同比变动，前瞻下一季度成本传导方向。各行业实时风险密度与期货联动可直接在官网 <strong><a href="https://caibaoct.com/sector/%E6%9C%89%E8%89%B2%E9%87%91%E5%B1%9E">31 个申万行业枢纽页</a></strong> 查阅。</li>
+</ul>
+<hr />
+<h2 id="201902-202611">五、 2019.02 – 2026.11 含已退市公司防穿越盲测摘要<a class="headerlink" href="#201902-202611" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>样本跨度与实盘摩擦</strong>：覆盖 <code>2019Q1–2026Q3</code> 共 <strong>31 个完整财报季（94 个完整样本月，精确收官于 <code>2026-11</code>）</strong>，100% 保留历史已退市公司，严格在法定披露截止日后（<code>02-05 / 05-06 / 09-05 / 11-05</code>）次日 <code>T+1</code> VWAP 换仓，扣除双边千三交易成本，一字跌停或停牌标的顺延至开板首日实盘成交。</li>
+<li><strong>法定披露窗口集中度检验</strong>：高危组全周期累计相对可交易全 A 等权基准跑输 <strong><code>-86.2</code> 个百分点</strong>；其中每年 1/4/8/10 四个法定财报月（共 31 个月，占日历时间 <code>33.0%</code>）集中释放了 <strong><code>66.2%</code></strong> 的对数累计负超额（窗口月均跑输 <code>-1.16pp</code> vs 常规月 <code>-0.25pp</code>，强度达 <strong><code>4.6</code> 倍</strong>），且高度集中于 1 月强制业绩预告期（<code>-2.56pp/月</code>）与 4 月年度审计正式年报期（<code>-1.68pp/月</code>，跑输频率 <code>100%</code>）。</li>
+<li><strong>主流 1,800 大公司池独立检验</strong>：在沪深 300 + 中证 500 + 中证 1000 主流池内，事前红灯组次季真实发生主业大幅失速比例达 <strong><code>32.5%</code></strong>（稳健组仅 <code>1.8%</code>，分离度 <strong><code>18.1</code> 倍</strong>）。</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      CC-BY-4.0 / MIT · 财报CT (https://caibaoct.com) · 纯客观公开法定财报排雷工具（零证券投资建议）
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

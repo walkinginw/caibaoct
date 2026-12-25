@@ -1,0 +1,735 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="CaibaoCT (caibaoct.com) Official Developer & Statutory Financial Forensics Documentation: Keyless Remote MCP Server, OpenAPI 3.0, Python/TypeScript SDK, 5 Hard-Redline Cninfo Footnote Verification Guide, Rolling TTM Cashflow Calibration & Pre-Disclosure SHA-256 Seals.">
+      
+      
+        <meta name="author" content="CaibaoCT Research">
+      
+      
+        <link rel="canonical" href="https://walkinginw.github.io/caibaoct/cryptographic-seals/">
+      
+      
+        <link rel="prev" href="../python-sdk-and-openapi/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>事前SHA-256电子封条验真 (Cryptographic Seals) - 财报CT (caibaoct.com) 开发者与法定财报排雷方法论文档</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="light-blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sha-256-0001-0002" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href=".." title="财报CT (caibaoct.com) 开发者与法定财报排雷方法论文档" class="md-header__button md-logo" aria-label="财报CT (caibaoct.com) 开发者与法定财报排雷方法论文档" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            财报CT (caibaoct.com) 开发者与法定财报排雷方法论文档
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              事前SHA-256电子封条验真 (Cryptographic Seals)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="light-blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="light-blue"  aria-hidden="true"  type="radio" name="__palette" id="__palette_1">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/walkinginw/caibaoct" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    walkinginw/caibaoct
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="财报CT (caibaoct.com) 开发者与法定财报排雷方法论文档" class="md-nav__button md-logo" aria-label="财报CT (caibaoct.com) 开发者与法定财报排雷方法论文档" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    财报CT (caibaoct.com) 开发者与法定财报排雷方法论文档
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/walkinginw/caibaoct" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    walkinginw/caibaoct
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    总览与架构 (Overview)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../methodology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    排雷方法论白皮书 (Methodology)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../five-hard-redlines-audit-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    五大硬红线巨潮附注自查 (Audit Guide)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp-and-ai-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    免Key MCP与AI接入 (MCP & Agents)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-sdk-and-openapi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python/TS SDK与OpenAPI (SDK & API)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    事前SHA-256电子封条验真 (Cryptographic Seals)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    事前SHA-256电子封条验真 (Cryptographic Seals)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0001-0002" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、 密码学封存架构与 #0001 → #0002 方法论切换透明记录
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、 三种零信任独立核验方式
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="二、 三种零信任独立核验方式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-webcrypto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方式 1：官网浏览器内存 WebCrypto 一键静默验真（国内免翻墙）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2macos-linux-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方式 2：macOS / Linux 终端 10 秒命令核验
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3windows-powershell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方式 3：Windows PowerShell 独立核验
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#0001-0002" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、 密码学封存架构与 #0001 → #0002 方法论切换透明记录
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、 三种零信任独立核验方式
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="二、 三种零信任独立核验方式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-webcrypto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方式 1：官网浏览器内存 WebCrypto 一键静默验真（国内免翻墙）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2macos-linux-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方式 2：macOS / Linux 终端 10 秒命令核验
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3windows-powershell" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        方式 3：Windows PowerShell 独立核验
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="sha-256-0001-0002">事前防改口连号 SHA-256 电子封条（<code>#0001 → #0002</code>）独立验真手册<a class="headerlink" href="#sha-256-0001-0002" title="Permanent link">&para;</a></h1>
+<p><a href="https://caibaoct.com/stock/600519?utm_source=docs_site"><img alt="Live Statutory Signal Badge (600519)" src="https://caibaoct.com/badge/stock/600519.svg" /></a></p>
+<p>许多股票评分工具在上市公司暴雷或被出具非标审计意见后，才会通过重算参数将历史评级事后改低（即量化回测中的未来函数与马后炮偏差）。为建立<strong>零信任可验证的财务排雷公信力</strong>，财报CT（<a href="https://caibaoct.com/methodology">https://caibaoct.com/methodology</a>）在财报披露季开启前将高危底稿加密封存于 GitHub 公开仓库 <a href="https://github.com/walkinginw/caibaoct"><code>walkinginw/caibaoct</code></a>。</p>
+<hr />
+<h2 id="0001-0002">一、 密码学封存架构与 <code>#0001 → #0002</code> 方法论切换透明记录<a class="headerlink" href="#0001-0002" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>连文件名 AES-256 锁箱（<code>7-Zip AES-256 + -mhe=on</code>）</strong>：
+   在法定年报收官（<code>2027-05-01</code>）前，使用 32 位高熵随机密码将高危名单连同压缩包内部文件名一并加密，确保披露期前任何外部人员无法窥探具体名单引发跟风交易，待法定年报披露收官后公开密码供全网逐字对账。</li>
+<li><strong>连号哈希链咬合（<code>Prev7zSHA256</code>）</strong>：</li>
+<li><strong>第 1 期初封 <code>#0001</code>（封存基准日 <code>2026-12-02</code>，锁定 <code>552</code> 家）</strong>：基于初封非 ST 统计尾部失速概率与高预期背离/研报断更软信号模型；<ul>
+<li>归档路径：<code>csv/0001_2026Q4_2026-12-02.7z</code></li>
+<li>原件 SHA-256：<code>edf7546922f3eb2e18eac6a7ebae5e916cfd981e4ff938d450dfbc4129816ed5</code></li>
+</ul>
+</li>
+<li><strong>第 2 期方法论切换封条 <code>#0002</code>（封存基准日 <code>2026-12-06</code>，锁定 <code>380</code> 家）</strong>：判定体系整体切换为<strong>全市场纯客观法定硬红线一票否决体系</strong>（新增纳入全市场 <code>196</code> 家 <code>ST/*ST</code> 风险警示及重大非标审计、去噪后异常存贷双高伴 TTM 现金流背离、刚性短债缺口与高比例质押样本；两期独立方法论重叠 <code>26</code> 家，原软信号样本统一转入观察档）。<code>#0001</code> 初封 <code>.7z</code> 原件字节流零改动保留，并作为 <code>#0002</code> 的前置链头哈希咬合。<ul>
+<li>归档路径：<code>csv/0002_2026Q4_v8_2026-12-06.7z</code></li>
+<li>原件 SHA-256：<code>587798e2ef1b8f21e01616258ce505601140b9e17929814f00d2dfea7e98656c</code></li>
+</ul>
+</li>
+<li><strong>静态封条与盘后动态雷达物理隔离</strong>：
+   单股数据中的 <code>sealed_rating_20261202</code>（<code>#0001</code>）与 <code>sealed_rating_v8_seq0002</code>（<code>#0002</code>）由只读哈希锁死，不随每日盘后刷新改变；盘后新披露的业绩预告、审计异动或商品期货波动仅写入 <code>live_radar_overlay</code> 动态叠加层。</li>
+</ol>
+<hr />
+<h2 id="_1">二、 三种零信任独立核验方式<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h3 id="1-webcrypto">方式 1：官网浏览器内存 WebCrypto 一键静默验真（国内免翻墙）<a class="headerlink" href="#1-webcrypto" title="Permanent link">&para;</a></h3>
+<p>打开 <strong><a href="https://caibaoct.com/?utm_source=docs_site">https://caibaoct.com/</a></strong> 顶部「防改口电子封条」抽屉，浏览器直接拉取同源 <code>/static/seals/*.7z</code> 原始字节流至内存 <code>ArrayBuffer</code>，调用标准 <code>crypto.subtle.digest("SHA-256", buf)</code> 实时算出哈希指纹（零文件落地污染下载夹），同时支持在开发者折叠面板内一键直连 <code>api.github.com</code> 或查阅国内免翻墙镜像 <a href="https://gitcode.com/kkkk2024/caibaoct"><code>gitcode.com/kkkk2024/caibaoct</code></a>。</p>
+<h3 id="2macos-linux-10">方式 2：macOS / Linux 终端 10 秒命令核验<a class="headerlink" href="#2macos-linux-10" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>curl<span class="w"> </span>-fsSLO<span class="w"> </span>https://raw.githubusercontent.com/walkinginw/caibaoct/main/csv/0001_2026Q4_2026-12-02.7z
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>curl<span class="w"> </span>-fsSLO<span class="w"> </span>https://raw.githubusercontent.com/walkinginw/caibaoct/main/csv/0002_2026Q4_v8_2026-12-06.7z
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>shasum<span class="w"> </span>-a<span class="w"> </span><span class="m">256</span><span class="w"> </span>0001_2026Q4_2026-12-02.7z<span class="w"> </span>0002_2026Q4_v8_2026-12-06.7z
+</code></pre></div>
+<p>核对终端输出完全等于：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>edf7546922f3eb2e18eac6a7ebae5e916cfd981e4ff938d450dfbc4129816ed5  0001_2026Q4_2026-12-02.7z
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>587798e2ef1b8f21e01616258ce505601140b9e17929814f00d2dfea7e98656c  0002_2026Q4_v8_2026-12-06.7z
+</code></pre></div>
+<h3 id="3windows-powershell">方式 3：Windows PowerShell 独立核验<a class="headerlink" href="#3windows-powershell" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">Invoke-WebRequest</span> <span class="n">-Uri</span> <span class="s2">"https://raw.githubusercontent.com/walkinginw/caibaoct/main/csv/0002_2026Q4_v8_2026-12-06.7z"</span> <span class="n">-OutFile</span> <span class="s2">"0002_2026Q4_v8_2026-12-06.7z"</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">Get-FileHash</span> <span class="p">.\</span><span class="n">0002_2026Q4_v8_2026</span><span class="p">-</span><span class="n">12</span><span class="p">-</span><span class="n">06</span><span class="p">.</span><span class="n">7z</span> <span class="n">-Algorithm</span> <span class="n">SHA256</span>
+</code></pre></div>
+<p>进一步查阅完整实证数据与全市场行业分布，请访问 <strong><a href="https://caibaoct.com/methodology">财报CT方法论白皮书</a></strong> 与 <strong><a href="https://caibaoct.com/directory">全市场静态排雷目录</a></strong>。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      CC-BY-4.0 / MIT · 财报CT (https://caibaoct.com) · 纯客观公开法定财报排雷工具（零证券投资建议）
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "content.code.copy", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
