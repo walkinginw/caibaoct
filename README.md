@@ -1,6 +1,7 @@
 # 🩺 财报CT (`caibaoct.com`) — A股公开法定财报排雷体检 · 远程 MCP / OpenAPI · 官方防改口电子封条库
 
 [![Official Website](https://img.shields.io/badge/Website-https%3A%2F%2Fcaibaoct.com-0F4C81)](https://caibaoct.com)
+[![Developer Docs](https://img.shields.io/badge/Docs-walkinginw.github.io%2Fcaibaoct-0284C7)](https://walkinginw.github.io/caibaoct/)
 [![Feishu Bitable Template](https://img.shields.io/badge/飞书多维表格-一键复制排雷母版-3370FF)](https://my.feishu.cn/base/RXtzb7IXcaFlRUsd0vqcsif967e)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-com.caibaoct%2Fashare--ct-0284C7)](https://registry.modelcontextprotocol.io)
 [![PyPI caibaoct](https://img.shields.io/pypi/v/caibaoct?label=PyPI%20caibaoct&color=0D9488)](https://pypi.org/project/caibaoct/)
