@@ -4,11 +4,19 @@ title: "CaibaoCT: Pre-Disclosure Cryptographic Seals, Rolling TTM Peer Cashflow 
 abstract: "Objective statutory financial report risk scanner, rolling 4-quarter TTM peer cashflow calibration, 5 statutory hard-redline vetoes, 9 cyclical commodity dual-window spread radar, and chained AES-256 + SHA-256 pre-disclosure electronic seals (#0001 & #0002) covering 5,583 China A-share companies."
 type: software
 version: "9.0.0"
+doi: "10.5281/zenodo.25620724"
 date-released: "2026-12-24"
 license: CC-BY-4.0
 url: "https://caibaoct.com"
 repository-code: "https://github.com/walkinginw/caibaoct"
 repository-artifact: "https://pypi.org/project/caibaoct/"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25620724"
+    description: "CERN Zenodo Technical Note DOI (v9.0.0)"
+  - type: url
+    value: "https://zenodo.org/records/25620724"
+    description: "CERN Zenodo Permanent Archival Record"
 authors:
   - name: "CaibaoCT Research"
     website: "https://caibaoct.com/methodology"
