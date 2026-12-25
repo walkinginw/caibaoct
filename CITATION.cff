@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you reference CaibaoCT's statutory financial forensics methodology, pre-disclosure cryptographic seals, or MCP/SDK tools in academic or quantitative research, please cite this technical note."
+title: "CaibaoCT: Pre-Disclosure Cryptographic Seals, Rolling TTM Peer Cashflow Calibration, and Statutory Financial Forensics Methodology for China A-Shares"
+abstract: "Objective statutory financial report risk scanner, rolling 4-quarter TTM peer cashflow calibration, 5 statutory hard-redline vetoes, 9 cyclical commodity dual-window spread radar, and chained AES-256 + SHA-256 pre-disclosure electronic seals (#0001 & #0002) covering 5,583 China A-share companies."
+type: software
+version: "9.0.0"
+date-released: "2026-12-24"
+license: CC-BY-4.0
+url: "https://caibaoct.com"
+repository-code: "https://github.com/walkinginw/caibaoct"
+repository-artifact: "https://pypi.org/project/caibaoct/"
+authors:
+  - name: "CaibaoCT Research"
+    website: "https://caibaoct.com/methodology"
+keywords:
+  - "China A-share"
+  - "financial-forensics"
+  - "audit-redlines"
+  - "ttm-cashflow"
+  - "cryptographic-attestation"
+  - "model-context-protocol"
