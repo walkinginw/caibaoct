@@ -1,0 +1,47 @@
+site_name: "财报CT (caibaoct.com) 开发者与法定财报排雷方法论文档"
+site_description: "CaibaoCT (caibaoct.com) Official Developer & Statutory Financial Forensics Documentation: Keyless Remote MCP Server, OpenAPI 3.0, Python/TypeScript SDK, 5 Hard-Redline Cninfo Footnote Verification Guide, Rolling TTM Cashflow Calibration & Pre-Disclosure SHA-256 Seals."
+site_author: "CaibaoCT Research"
+site_url: "https://walkinginw.github.io/caibaoct/"
+repo_url: "https://github.com/walkinginw/caibaoct"
+repo_name: "walkinginw/caibaoct"
+copyright: "CC-BY-4.0 / MIT · 财报CT (https://caibaoct.com) · 纯客观公开法定财报排雷工具（零证券投资建议）"
+
+theme:
+  name: material
+  language: zh
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: light blue
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: light blue
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+
+nav:
+  - "总览与架构 (Overview)": index.md
+  - "排雷方法论白皮书 (Methodology)": methodology.md
+  - "五大硬红线巨潮附注自查 (Audit Guide)": five-hard-redlines-audit-guide.md
+  - "免Key MCP与AI接入 (MCP & Agents)": mcp-and-ai-agents.md
+  - "Python/TS SDK与OpenAPI (SDK & API)": python-sdk-and-openapi.md
+  - "事前SHA-256电子封条验真 (Cryptographic Seals)": cryptographic-seals.md
