@@ -66,7 +66,7 @@
 | **Cline VS Code MCP 市场 & Glama 容器满分扫描** | Cline 侧边栏搜索 `CaibaoCT`（自动读取安装指南） | `llms-install.md` + `assets/logo-400.png` + `Dockerfile` |
 | **Python PyPI / `uvx` & 聚宽/掘金/VN.PY 量化负向剔除滤网** | `pip install caibaoct` / `uvx --from caibaoct caibaoct-mcp` | `pyproject.toml` + `python/caibaoct/`（纯标准库零依赖） |
 | **DeepSeek Harness (`dsh`) 原生插件包** | `dsh plugin --profile web add dsh-caibaoct` | `packages/dsh-caibaoct` + `dsh-index.json` |
-| **看盘伴生浏览器扩展与油猴脚本**（雪球/东财/同花顺/巨潮/新浪期货） | [Chrome](https://chromewebstore.google.com/detail/ebfllhmippbfgmehbbcimcoecablldfg) · [Firefox](https://addons.mozilla.org/zh-CN/firefox/addon/caibaoct-companion/) · [Greasy Fork](https://greasyfork.org/zh-CN/scripts/610797) · [脚本猫](https://scriptcat.org/zh-CN/script-show-page/9625) | `userscript/caibaoct-companion.user.js` |
+| **看盘伴生浏览器扩展与油猴脚本**（雪球/东财/同花顺/巨潮/新浪期货） | [Edge (国内直连)](https://microsoftedge.microsoft.com/addons/detail/kaakkfkogcjleimbbihgbfpklkdpmkon) · [Chrome](https://chromewebstore.google.com/detail/ebfllhmippbfgmehbbcimcoecablldfg) · [Firefox](https://addons.mozilla.org/zh-CN/firefox/addon/caibaoct-companion/) · [Greasy Fork](https://greasyfork.org/zh-CN/scripts/610797) · [脚本猫](https://scriptcat.org/zh-CN/script-show-page/9625) | `userscript/caibaoct-companion.user.js` |
 | **FastGPT / Dify / OpenAPI 3.0 工作流** | 导入 `https://caibaoct.com/openapi.json` | `fastgpt/` + `.well-known/ai-plugin.json` |
 
 ### 5. 通用 OpenAPI 3.0 批量联查与 Python 量化排雷包（Dify / FastGPT / 聚宽 / 掘金 / VN.PY）
